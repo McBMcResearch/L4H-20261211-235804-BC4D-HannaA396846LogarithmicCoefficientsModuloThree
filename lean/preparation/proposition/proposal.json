@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $(a(n))_{n\\geq 1}$ be the integer sequence defined by the following identity in $\\mathbb{Q}[[x]]$.\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{a(n)}{n}x^n=\\log\\!\\left(1+x+\\sum_{n=2}^{\\infty}\\frac{4n}{4n^2-1}a(n)x^n\\right).\n$$",
+      "id": "defining-series",
+      "lean_fragment": "  let satisfies (b : ℕ → ℚ) : Prop :=\n    let h : PowerSeries ℚ := PowerSeries.mk fun n =>\n      if n = 0 then 1\n      else if n = 1 then 1\n      else (4 * (n : ℚ)) / (4 * (n : ℚ) ^ 2 - 1) * b n\n    b 0 = 0 ∧ b 1 = 1 ∧\n      PowerSeries.mk b * h =\n        PowerSeries.X * PowerSeries.derivative (R := ℚ) h\n  (∃ a : ℕ → ℤ, satisfies (fun n => (a n : ℚ))) ∧\n    ∀ a : ℕ → ℤ, satisfies (fun n => (a n : ℚ)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The logarithm is the formal power series logarithm of a series with constant term one.",
+      "id": "formal-logarithm",
+      "lean_fragment": "    let h : PowerSeries ℚ := PowerSeries.mk fun n =>\n      if n = 0 then 1\n      else if n = 1 then 1\n      else (4 * (n : ℚ)) / (4 * (n : ℚ) ^ 2 - 1) * b n\n    b 0 = 0 ∧ b 1 = 1 ∧\n      PowerSeries.mk b * h =\n        PowerSeries.X * PowerSeries.derivative (R := ℚ) h",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Hanna conjectures that for every integer $n\\geq 1$,\n\n$$\na(n)\\equiv 1\\pmod{3}\\quad\\Longleftrightarrow\\quad\\exists k\\in\\mathbb{Z}_{\\geq 0}\\; (n=3^k).\n$$",
+      "id": "residue-one-equivalence",
+      "lean_fragment": "    ∀ a : ℕ → ℤ, satisfies (fun n => (a n : ℚ)) →\n      ∀ n : ℕ, 1 ≤ n →\n        let isPowerOfThree : Prop := ∃ k : ℕ, n = 3 ^ k\n        ((a n % 3 = 1) ↔ isPowerOfThree) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "If there is no such exponent, then $3\\mid a(n)$.",
+      "id": "otherwise-divisible",
+      "lean_fragment": "      ∀ n : ℕ, 1 ≤ n →\n        let isPowerOfThree : Prop := ∃ k : ℕ, n = 3 ^ k\n        ((a n % 3 = 1) ↔ isPowerOfThree) ∧\n          (¬ isPowerOfThree → a n % 3 = 0)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9f659f1b767850ef16e8814c197a2787f45d5c38",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the integer sequence through a rational power series derivative identity and gives both residue conditions at every positive index.",
+      "credit": "Paul D. Hanna is credited for the defining logarithmic generating function and the first conjecture in the Comments section of the original OEIS entry.",
+      "motivation": "The conjecture asks whether powers of three determine exactly where the integer coefficients of a logarithmic generating series have remainder one, with every other coefficient divisible by three.",
+      "statement": "Let $(a(n))_{n\\geq 1}$ be the integer sequence defined by the following identity in $\\mathbb{Q}[[x]]$.\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{a(n)}{n}x^n=\\log\\!\\left(1+x+\\sum_{n=2}^{\\infty}\\frac{4n}{4n^2-1}a(n)x^n\\right).\n$$\n\nHanna conjectures that for every integer $n\\geq 1$,\n\n$$\na(n)\\equiv 1\\pmod{3}\\quad\\Longleftrightarrow\\quad\\exists k\\in\\mathbb{Z}_{\\geq 0}\\; (n=3^k).\n$$\n\nIf there is no such exponent, then $3\\mid a(n)$.",
+      "title": "Hanna’s modulo three conjecture for the logarithmic coefficients of OEIS A396846"
+    },
+    "zh": {
+      "contribution": "形式化用有理数形式幂级数的微分恒等式刻画整数数列，并对每个正下标保留余一的充要条件以及其余项的整除条件。",
+      "credit": "原始整数数列在线百科全书条目中的对数生成式和评论栏第一条猜想均归于保罗·D·汉纳。",
+      "motivation": "这条猜想问，对数生成式定义的整数数列是否恰在下标为三的幂时模三余一，其余项是否都能被三整除。",
+      "statement": "设整数数列 $(a(n))_{n\\geq 1}$ 由 $\\mathbb{Q}[[x]]$ 中的下列恒等式定义。\n\n$$\n\\sum_{n=1}^{\\infty}\\frac{a(n)}{n}x^n=\\log\\!\\left(1+x+\\sum_{n=2}^{\\infty}\\frac{4n}{4n^2-1}a(n)x^n\\right).\n$$\n\nHanna 猜想，对每个整数 $n\\geq 1$，都有\n\n$$\na(n)\\equiv 1\\pmod{3}\\quad\\Longleftrightarrow\\quad\\exists k\\in\\mathbb{Z}_{\\geq 0}\\; (n=3^k).\n$$\n\n如果不存在这样的指数，则 $3\\mid a(n)$。",
+      "title": "Hanna 关于 OEIS A396846 对数系数的模三猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-235804-BC4D-HannaA396846LogarithmicCoefficientsModuloThree",
+  "review_scope": {
+    "boundary_cases": "The extension at zero supplies the zero constant term. The linear term forces the coefficient at one to be one, and exponent zero places that index in the residue-one branch.",
+    "correspondence": {
+      "conclusion": "The residue-one condition is equivalent to the power-of-three condition, and the complement has remainder zero modulo three.",
+      "correspondence": "Multiplying the derivative of the logarithmic series by the variable gives the ordinary coefficient series. The logarithm argument is a unit, and zero constant terms make the derivative equation equivalent to the source identity.",
+      "definitions": "The logarithm argument has constant and linear coefficients one. The higher coefficients are obtained by multiplying the corresponding integer terms by the rational weight in the source.",
+      "hypotheses": "The coefficients are integers, the defining equality is between formal power series over the rationals, and the residue claim ranges over positive indices.",
+      "reviewer": "site-review-dfgHvW1h6wjEtUjn1OfrXULHBCMw3C91fylnZqcz6Qs",
+      "scope": "The target records both branches of the first comment. The conjecture on residues modulo eight and the observation about the normalized limit are separate questions.",
+      "source_statement": "The first conjecture in the Comments section of OEIS A396846 asks for a complete classification modulo three of the sequence defined by the first formula."
+    },
+    "dependencies": "The target imports Mathlib and uses its rational power series and derivative definitions. The fixed upstream archive supplies evidence of existence and uniqueness for the defining series.",
+    "domains": "Sequence values and remainders are integers, the defining power series are over the rationals, indices are positive naturals, and exponents are arbitrary naturals.",
+    "nonvacuity": "The target asserts existence. The fixed integer construction and rational coefficient identity give an instance. Rational uniqueness identifies all qualifying sequences with the source sequence.",
+    "preparer": "site-publication-9f659f1b767850ef16e8814c197a2787f45d5c38",
+    "reviewer": "site-review-dfgHvW1h6wjEtUjn1OfrXULHBCMw3C91fylnZqcz6Qs",
+    "source_sha256": "a72b1d28cb11202c406b5f603b722794c448f535991e40b85f5809658f3728ab",
+    "target_digest": "f677d837a6086ea136a0a6e9e1eafe0fb1ff40985e886d3476b9972121a120b2"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "First conjecture in the Comments section. The sequence is defined by the first equation in the Formula section.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna stated the conjecture and the defining logarithmic generating function in the original OEIS entry.",
+    "revision": "9f659f1b767850ef16e8814c197a2787f45d5c38",
+    "sha256": "a72b1d28cb11202c406b5f603b722794c448f535991e40b85f5809658f3728ab"
+  },
+  "source_digest": "a72b1d28cb11202c406b5f603b722794c448f535991e40b85f5809658f3728ab",
+  "sources": {
+    "README.md": {
+      "sha256": "a72b1d28cb11202c406b5f603b722794c448f535991e40b85f5809658f3728ab"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let satisfies (b : ℕ → ℚ) : Prop :=\n    let h : PowerSeries ℚ := PowerSeries.mk fun n =>\n      if n = 0 then 1\n      else if n = 1 then 1\n      else (4 * (n : ℚ)) / (4 * (n : ℚ) ^ 2 - 1) * b n\n    b 0 = 0 ∧ b 1 = 1 ∧\n      PowerSeries.mk b * h =\n        PowerSeries.X * PowerSeries.derivative (R := ℚ) h\n  (∃ a : ℕ → ℤ, satisfies (fun n => (a n : ℚ))) ∧\n    ∀ a : ℕ → ℤ, satisfies (fun n => (a n : ℚ)) →\n      ∀ n : ℕ, 1 ≤ n →\n        let isPowerOfThree : Prop := ∃ k : ℕ, n = 3 ^ k\n        ((a n % 3 = 1) ↔ isPowerOfThree) ∧\n          (¬ isPowerOfThree → a n % 3 = 0)\n",
+    "state": "preparing",
+    "target_digest": "f677d837a6086ea136a0a6e9e1eafe0fb1ff40985e886d3476b9972121a120b2"
+  },
+  "target_id": "proposition"
+}
