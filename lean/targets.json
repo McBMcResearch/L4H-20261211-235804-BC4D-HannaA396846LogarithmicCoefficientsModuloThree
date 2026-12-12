@@ -24,6 +24,30 @@
           "value": "这个猜想用下标是否为三的幂来确定数列每一项模三的余数。"
         }
       },
+      "review": {
+        "boundary_cases": "The extension at zero supplies the zero constant term. The linear term forces the coefficient at one to be one, and exponent zero places that index in the residue-one branch.",
+        "correspondence": {
+          "conclusion": "The residue-one condition is equivalent to the power-of-three condition, and the complement has remainder zero modulo three.",
+          "correspondence": "Multiplying the derivative of the logarithmic series by the variable gives the ordinary coefficient series. The logarithm argument is a unit, and zero constant terms make the derivative equation equivalent to the source identity.",
+          "definitions": "The logarithm argument has constant and linear coefficients one. The higher coefficients are obtained by multiplying the corresponding integer terms by the rational weight in the source.",
+          "hypotheses": "The coefficients are integers, the defining equality is between formal power series over the rationals, and the residue claim ranges over positive indices.",
+          "reviewer": "site-review-dfgHvW1h6wjEtUjn1OfrXULHBCMw3C91fylnZqcz6Qs",
+          "scope": "The target records both branches of the first comment. The conjecture on residues modulo eight and the observation about the normalized limit are separate questions.",
+          "source_statement": "The first conjecture in the Comments section of OEIS A396846 asks for a complete classification modulo three of the sequence defined by the first formula."
+        },
+        "dependencies": "The target imports Mathlib and uses its rational power series and derivative definitions. The fixed upstream archive supplies evidence of existence and uniqueness for the defining series.",
+        "domains": "Sequence values and remainders are integers, the defining power series are over the rationals, indices are positive naturals, and exponents are arbitrary naturals.",
+        "evidence": {
+          "audit_sha256": "44b36e0d7aa3eb3966f8c89477e788dcc32de2f68e98377fcf1c6433c5008956",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0f7fa44355eedc479944e4fcd9510f1b27c300c1d574ea20c4c2042ed5cc7f1a"
+        },
+        "nonvacuity": "The target asserts existence. The fixed integer construction and rational coefficient identity give an instance. Rational uniqueness identifies all qualifying sequences with the source sequence.",
+        "preparer": "site-publication-9f659f1b767850ef16e8814c197a2787f45d5c38",
+        "reviewer": "site-review-dfgHvW1h6wjEtUjn1OfrXULHBCMw3C91fylnZqcz6Qs",
+        "source_sha256": "a72b1d28cb11202c406b5f603b722794c448f535991e40b85f5809658f3728ab",
+        "target_digest": "f677d837a6086ea136a0a6e9e1eafe0fb1ff40985e886d3476b9972121a120b2"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "9f659f1b767850ef16e8814c197a2787f45d5c38",
         "sha256": "a72b1d28cb11202c406b5f603b722794c448f535991e40b85f5809658f3728ab"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f677d837a6086ea136a0a6e9e1eafe0fb1ff40985e886d3476b9972121a120b2"
     }
   }

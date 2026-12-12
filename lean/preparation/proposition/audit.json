@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The defining sum has zero constant term and its linear coefficient is forced to be one. The rational weight has nonzero denominator at every index from two onward.",
+      "clause": "defining-series",
+      "conclusion": "The ordinary coefficient series times the logarithm argument equals the variable times its derivative. This is the formal derivative form of the displayed generating identity.",
+      "definitions": "The logarithmic series starts at degree one with coefficient equal to the integer term divided by its index. Its argument has constant and linear coefficients one and uses the displayed rational weight from degree two onward.",
+      "dependencies": "Coefficient formation and differentiation use Mathlib power series over the rationals. The fixed archive supplies the integer construction and the rational uniqueness result used to identify the sequence.",
+      "hypotheses": "The identity is over the rational formal power series. The sequence takes integer values and the argument of the logarithm has constant coefficient one.",
+      "nonvacuity": "The target requires a witness. The fixed integer construction, its rational derivative identity and coefficient formula supply an instance. Its uniqueness theorem identifies every qualifying sequence with that instance.",
+      "quantifiers": "The coefficients are indexed by positive integers and take integer values. The Lean target asserts existence and ranges over every such integer sequence after extension to index zero.",
+      "scope_and_credit": "Paul D. Hanna gives this defining identity in the name and first formula of OEIS A396846. The Lean construction identifies the sequence used in his first conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A derivative equality leaves a constant difference. The original sum and the normalized formal logarithm each have zero constant term, so that difference is zero.",
+      "clause": "formal-logarithm",
+      "conclusion": "The formal derivative rule gives the Lean equation. Conversely cancel the variable, divide by the unit argument and use the zero constant terms in characteristic zero to recover the source identity.",
+      "definitions": "The logarithm argument is a unit by its constant term one. Multiplying the derivative of the logarithmic series by the variable produces the ordinary coefficient series.",
+      "dependencies": "The derivative rule for the formal logarithm and coefficientwise recovery from the derivative justify the correspondence. Lean uses the Mathlib derivative interface.",
+      "hypotheses": "The formal logarithm is normalized to have zero constant term and evaluated over the rationals. Every positive integer is invertible in the coefficient field.",
+      "nonvacuity": "Each argument in the target has degree zero coefficient one, so the unit condition follows directly. The fixed integer construction satisfies the full defining identity.",
+      "quantifiers": "A formal series argument is built for each tested sequence. The equivalence of the logarithmic and derivative identities holds for each series of this shape.",
+      "scope_and_credit": "The logarithmic generating function comes from Hanna’s original OEIS entry. The assumption in the frozen manuscript states its formal interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one is included by exponent zero, and its coefficient is one. The residue obligation starts at one, while index zero supplies the constant coefficient only.",
+      "clause": "residue-one-equivalence",
+      "conclusion": "Each power-of-three index has residue one and every index with residue one is a power of three. Lean records the two implications by a single equivalence.",
+      "definitions": "The congruence to one is represented by the integer remainder upon division by three being one. The power condition uses equality to three raised to a natural exponent.",
+      "dependencies": "The correspondence uses integer remainders with positive divisor three and natural number exponentiation. The source formulation and the Lean claim both use an equivalence.",
+      "hypotheses": "The sequence satisfies the frozen definition and the natural index is at least one. These conditions select the source sequence and its positive index range.",
+      "nonvacuity": "The defining sequence exists by the fixed integer construction. Index one lies in the positive domain and realizes the power condition.",
+      "quantifiers": "For every qualifying integer sequence and every positive index, the remainder-one condition is equivalent to the existence of a natural exponent, including zero.",
+      "scope_and_credit": "The equivalence is Paul D. Hanna’s first conjecture in the Comments section of OEIS A396846. The next comment states the separate modulo eight conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Index one belongs to the power branch. Index two lies in the complement, and the source lists fifteen for its coefficient.",
+      "clause": "otherwise-divisible",
+      "conclusion": "The target separately requires zero remainder on the complement of the power-of-three indices. The residue-one equivalence by itself would allow remainder two there.",
+      "definitions": "The absence of such an exponent is the negation of the existential power condition. Divisibility by three is equivalent to integer remainder zero for positive divisor three.",
+      "dependencies": "Integer remainder and divisibility by the positive integer three give the same zero-residue condition. Lean negates the exact power predicate used in the equivalence.",
+      "hypotheses": "The index is positive and belongs to a sequence satisfying the formal definition. The implication assumes that the index is not a power of three.",
+      "nonvacuity": "The fixed integer construction satisfies the defining identity. The complement contains positive indices, including two, so the conditional obligation has instances.",
+      "quantifiers": "For each positive index of every qualifying integer sequence, the absence of any natural exponent representing the index triggers the divisibility obligation.",
+      "scope_and_credit": "The otherwise clause is part of the first conjecture in Hanna’s original source. It is a distinct logical obligation within that same question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0f7fa44355eedc479944e4fcd9510f1b27c300c1d574ea20c4c2042ed5cc7f1a",
+  "repository": "lean4human/L4H-20261211-235804-BC4D-HannaA396846LogarithmicCoefficientsModuloThree",
+  "reviewer_operation": "site-review-dfgHvW1h6wjEtUjn1OfrXULHBCMw3C91fylnZqcz6Qs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript gives the first defining formula and both conclusions from the first Comments conjecture of OEIS A396846. The offset, first listed coefficient, and third formula confirm the positive domain and the case of exponent zero. The frozen target fixes the same coefficient weights and base values, asserts existence, and universally asks for the residue-one equivalence and the complementary divisibility implication.",
+  "source_digest": "a72b1d28cb11202c406b5f603b722794c448f535991e40b85f5809658f3728ab",
+  "target_id": "proposition"
+}
